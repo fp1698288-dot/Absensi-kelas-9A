@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Absensi Kelas</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        margin: 0;
+        background: #f1f5f9;
+        color: #1e293b;
+    }
+
+    header {
+        background: linear-gradient(135deg, #2563eb, #4f46e5);
+        color: white;
+        padding: 25px;
+        text-align: center;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 28px;
+    }
+
+    header p {
+        margin: 8px 0 0;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        margin-bottom: 20px;
+    }
+
+    .controls {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    select, input, button {
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    select {
+        background: white;
+    }
+
+    button {
+        background: #2563eb;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+    }
+
+    .btn-reset {
+        background: #ef4444;
+    }
+
+    .btn-reset:hover {
+        background: #dc2626;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 900px;
+    }
+
+    th, td {
+        border: 1px solid #cbd5e1;
+        padding: 8px;
+        text-align: center;
+    }
+
+    th {
+        background: #2563eb;
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+    }
+
+    td:first-child,
+    th:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        background: #e2e8f0;
+        color: #0f172a;
+        font-weight: bold;
+    }
+
+    th:first-child {
+        background: #1e40af;
+        color: white;
+    }
+
+    .nama-input {
+        width: 160px;
+    }
+
+    .status {
+        width: 60px;
+        padding: 6px;
+        border-radius: 6px;
+    }
+
+    .summary {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+    }
+
+    .summary-box {
+        padding: 18px;
+        border-radius: 12px;
+        color: white;
+        text-align: center;
+    }
+
+    .hadir {
+        background: #16a34a;
+    }
+
+    .izin {
+        background: #f59e0b;
+    }
+
+    .sakit {
+        background: #8b5cf6;
+    }
+
+    .alpa {
+        background: #ef4444;
+    }
+
+    .summary-box h2 {
+        margin: 0;
+        font-size: 28px;
+    }
+
+    .summary-box p {
+        margin: 5px 0 0;
+    }
+
+    @media (max-width: 700px) {
+        .summary {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        header h1 {
+            font-size: 22px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📋 Dashboard Absensi Kelas</h1>
+    <p>Absensi 20 Siswa • Januari - Desember</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <div class="controls">
+            <div>
+                <label for="bulan">📅 Pilih Bulan:</label>
+                <select id="bulan" onchange="buatTabel()">
+                    <option value="0">Januari</option>
+                    <option value="1">Februari</option>
+                    <option value="2">Maret</option>
+                    <option value="3">April</option>
+                    <option value="4">Mei</option>
+                    <option value="5">Juni</option>
+                    <option value="6">Juli</option>
+                    <option value="7">Agustus</option>
+                    <option value="8">September</option>
+                    <option value="9">Oktober</option>
+                    <option value="10">November</option>
+                    <option value="11">Desember</option>
+                </select>
+            </div>
+
+            <button onclick="simpanData()">💾 Simpan Absensi</button>
+            <button class="btn-reset" onclick="resetData()">🗑️ Reset</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>📊 Rekap Absensi</h2>
+
+        <div class="summary">
+            <div class="summary-box hadir">
+                <h2 id="totalHadir">0</h2>
+                <p>Hadir</p>
+            </div>
+
+            <div class="summary-box izin">
+                <h2 id="totalIzin">0</h2>
+                <p>Izin</p>
+            </div>
+
+            <div class="summary-box sakit">
+                <h2 id="totalSakit">0</h2>
+                <p>Sakit</p>
+            </div>
+
+            <div class="summary-box alpa">
+                <h2 id="totalAlpa">0</h2>
+                <p>Alpa</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 id="judulBulan">Absensi Januari</h2>
+
+        <div class="table-container">
+            <table id="tabelAbsensi">
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+const namaSiswa = [
+    "A.Farhan",
+    "Anggun Puspita Sari",
+    "Aulia Anjar Rohma",
+    "Azka Apriansyah",
+    "Davian Azharil Azis",
+    "Farhatul Munawwaroh",
+    "Inayahtul Khumairoh",
+    "Manzilatul aliyah",
+    "Moch.Firman",
+    "Moch.Rizky Romadhon",
+    "Moch.Farhan Dwi Putra",
+    "Moch Gaffal",
+    "Muhammad Faruq",
+    "Qurotul aini",
+    "Rahmat Satrio",
+    "Rizky Tirtha Akbar Ardiyansyah",
+    "Syaif Firmansyah",
+    "Vindi Nela Arhaki",
+    "Zam Zami",
+    "Zubaidatus Zahrani"
+];
+
+const namaBulan = [
+    "Januari", "Februari", "Maret", "April",
+    "Mei", "Juni", "Juli", "Agustus",
+    "September", "Oktober", "November", "Desember"
+];
+
+function buatTabel() {
+
+    const bulan = parseInt(document.getElementById("bulan").value);
+
+    const tahun = new Date().getFullYear();
+
+    // Jumlah hari dalam bulan
+    const jumlahHari = new Date(tahun, bulan + 1, 0).getDate();
+
+    document.getElementById("judulBulan").innerText =
+        "Absensi " + namaBulan[bulan] + " " + tahun;
+
+    let html = "<thead><tr>";
+
+    html += "<th>No</th>";
+    html += "<th>Nama Siswa</th>";
+
+    for (let i = 1; i <= jumlahHari; i++) {
+        html += `<th>${i}</th>`;
+    }
+
+    html += "</tr></thead><tbody>";
+
+    for (let siswa = 0; siswa < 20; siswa++) {
+
+        html += "<tr>";
+
+        html += `<td>${siswa + 1}</td>`;
+
+        html += `
+            <td>
+                <input
+                    class="nama-input"
+                    id="nama-${siswa}"
+                    value="${namaSiswa[siswa]}"
+                    onchange="ubahNama(${siswa})"
+                >
+            </td>
+        `;
+
+        for (let hari = 1; hari <= jumlahHari; hari++) {
+
+            const key =
+                `absensi-${tahun}-${bulan}-${siswa}-${hari}`;
+
+            const data = localStorage.getItem(key) || "";
+
+            html += `
+                <td>
+                    <select
+                        class="status"
+                        data-siswa="${siswa}"
+                        data-hari="${hari}"
+                        onchange="hitungRekap()"
+                    >
+                        <option value="" ${data === "" ? "selected" : ""}>-</option>
+                        <option value="H" ${data === "H" ? "selected" : ""}>H</option>
+                        <option value="I" ${data === "I" ? "selected" : ""}>I</option>
+                        <option value="S" ${data === "S" ? "selected" : ""}>S</option>
+                        <option value="A" ${data === "A" ? "selected" : ""}>A</option>
+                    </select>
+                </td>
+            `;
+        }
+
+        html += "</tr>";
+    }
+
+    html += "</tbody>";
+
+    document.getElementById("tabelAbsensi").innerHTML = html;
+
+    hitungRekap();
+}
+
+function ubahNama(index) {
+    const nama = document.getElementById(`nama-${index}`).value;
+    namaSiswa[index] = nama;
+}
+
+function simpanData() {
+
+    const bulan = parseInt(document.getElementById("bulan").value);
+    const tahun = new Date().getFullYear();
+
+    const semuaStatus =
+        document.querySelectorAll(".status");
+
+    semuaStatus.forEach(select => {
+
+        const siswa = select.dataset.siswa;
+        const hari = select.dataset.hari;
+
+        const key =
+            `absensi-${tahun}-${bulan}-${siswa}-${hari}`;
+
+        localStorage.setItem(key, select.value);
+    });
+
+    alert("✅ Data absensi berhasil disimpan!");
+}
+
+function resetData() {
+
+    if (!confirm("Apakah kamu yakin ingin menghapus absensi bulan ini?")) {
+        return;
+    }
+
+    const bulan = parseInt(document.getElementById("bulan").value);
+    const tahun = new Date().getFullYear();
+
+    const jumlahHari =
+        new Date(tahun, bulan + 1, 0).getDate();
+
+    for (let siswa = 0; siswa < 20; siswa++) {
+
+        for (let hari = 1; hari <= jumlahHari; hari++) {
+
+            const key =
+                `absensi-${tahun}-${bulan}-${siswa}-${hari}`;
+
+            localStorage.removeItem(key);
+        }
+    }
+
+    buatTabel();
+}
+
+function hitungRekap() {
+
+    let hadir = 0;
+    let izin = 0;
+    let sakit = 0;
+    let alpa = 0;
+
+    document.querySelectorAll(".status").forEach(select => {
+
+        if (select.value === "H") hadir++;
+        if (select.value === "I") izin++;
+        if (select.value === "S") sakit++;
+        if (select.value === "A") alpa++;
+
+    });
+
+    document.getElementById("totalHadir").innerText = hadir;
+    document.getElementById("totalIzin").innerText = izin;
+    document.getElementById("totalSakit").innerText = sakit;
+    document.getElementById("totalAlpa").innerText = alpa;
+}
+
+// Jalankan saat halaman dibuka
+buatTabel();
+
+</script>
+
+</body>
+</html>
