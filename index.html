@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Absensi Kelas 9A</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #2563eb);
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* JUDUL */
+.header {
+    background: rgba(255,255,255,0.12);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.header p {
+    margin: 8px 0 0;
+}
+
+/* REKAP */
+.rekap {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.card {
+    background: white;
+    color: #111827;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.card h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+}
+
+.card p {
+    margin: 0;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.hadir {
+    border-bottom: 5px solid #22c55e;
+}
+
+.sakit {
+    border-bottom: 5px solid #eab308;
+}
+
+.izin {
+    border-bottom: 5px solid #0ea5e9;
+}
+
+.alpha {
+    border-bottom: 5px solid #ef4444;
+}
+
+/* AREA TABEL */
+.table-wrapper {
+    width: 100%;
+    overflow: auto;
+    background: white;
+    border-radius: 12px;
+    max-height: 70vh;
+}
+
+/* TABEL */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 1300px;
+    color: #111827;
+}
+
+th,
+td {
+    border-right: 1px solid #d1d5db;
+    border-bottom: 1px solid #d1d5db;
+    text-align: center;
+    padding: 7px;
+    height: 48px;
+}
+
+/* HEADER TABEL */
+thead th {
+    position: sticky;
+    top: 0;
+    background: #1e293b;
+    color: white;
+    z-index: 5;
+}
+
+/* NOMOR TETAP */
+.no {
+    position: sticky;
+    left: 0;
+    min-width: 55px;
+    width: 55px;
+    background: #334155;
+    color: white;
+    z-index: 8;
+}
+
+/* NAMA TETAP */
+.nama {
+    position: sticky;
+    left: 55px;
+    min-width: 190px;
+    width: 190px;
+    text-align: left;
+    padding-left: 10px;
+    background: white;
+    z-index: 7;
+}
+
+/* HEADER NOMOR DAN NAMA */
+thead .no,
+thead .nama {
+    background: #0f172a;
+    color: white;
+    z-index: 10;
+}
+
+/* SELECT ABSENSI */
+select {
+    width: 45px;
+    padding: 6px 2px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    background: #e5e7eb;
+}
+
+/* WARNA STATUS */
+select.h {
+    background: #bbf7d0;
+    color: #166534;
+}
+
+select.s {
+    background: #fef08a;
+    color: #854d0e;
+}
+
+select.i {
+    background: #bae6fd;
+    color: #075985;
+}
+
+select.a {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+/* HP */
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .rekap {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nama {
+        min-width: 160px;
+        width: 160px;
+    }
+
+    .no {
+        min-width: 45px;
+        width: 45px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- JUDUL -->
+    <div class="header">
+        <h1>📋 ABSENSI KELAS 9A</h1>
+        <p>Dashboard Kehadiran 19 Siswa</p>
+    </div>
+
+    <!-- REKAP -->
+    <div class="rekap">
+
+        <div class="card hadir">
+            <h3>🟢 HADIR</h3>
+            <p id="jumlahH">0</p>
+        </div>
+
+        <div class="card sakit">
+            <h3>🟡 SAKIT</h3>
+            <p id="jumlahS">0</p>
+        </div>
+
+        <div class="card izin">
+            <h3>🔵 IZIN</h3>
+            <p id="jumlahI">0</p>
+        </div>
+
+        <div class="card alpha">
+            <h3>🔴 ALPHA</h3>
+            <p id="jumlahA">0</p>
+        </div>
+
+    </div>
+
+    <!-- TABEL -->
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th class="no">No</th>
+                    <th class="nama">Nama Siswa</th>
+
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                    <th>4</th>
+                    <th>5</th>
+                    <th>6</th>
+                    <th>7</th>
+                    <th>8</th>
+                    <th>9</th>
+                    <th>10</th>
+                    <th>11</th>
+                    <th>12</th>
+                    <th>13</th>
+                    <th>14</th>
+                    <th>15</th>
+                    <th>16</th>
+                    <th>17</th>
+                    <th>18</th>
+                    <th>19</th>
+                    <th>20</th>
+                    <th>21</th>
+                    <th>22</th>
+                    <th>23</th>
+                    <th>24</th>
+                    <th>25</th>
+                    <th>26</th>
+                    <th>27</th>
+                    <th>28</th>
+                    <th>29</th>
+                    <th>30</th>
+                    <th>31</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="dataSiswa"></tbody>
+
+        </table>
+
+    </div>
+
+    <div class="footer">
+        H = Hadir &nbsp; | &nbsp;
+        S = Sakit &nbsp; | &nbsp;
+        I = Izin &nbsp; | &nbsp;
+        A = Alpha
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   NAMA 19 SISWA
+========================= */
+
+var siswa = [
+    "Nama Siswa 1",
+    "Nama Siswa 2",
+    "Nama Siswa 3",
+    "Nama Siswa 4",
+    "Nama Siswa 5",
+    "Nama Siswa 6",
+    "Nama Siswa 7",
+    "Nama Siswa 8",
+    "Nama Siswa 9",
+    "Nama Siswa 10",
+    "Nama Siswa 11",
+    "Nama Siswa 12",
+    "Nama Siswa 13",
+    "Nama Siswa 14",
+    "Nama Siswa 15",
+    "Nama Siswa 16",
+    "Nama Siswa 17",
+    "Nama Siswa 18",
+    "Nama Siswa 19"
+];
+
+
+/* =========================
+   MEMBUAT DATA SISWA
+========================= */
+
+var tabel = document.getElementById("dataSiswa");
+
+for (var i = 0; i < siswa.length; i++) {
+
+    var baris = document.createElement("tr");
+
+    var kolomNo = document.createElement("td");
+    kolomNo.className = "no";
+    kolomNo.innerHTML = i + 1;
+
+    var kolomNama = document.createElement("td");
+    kolomNama.className = "nama";
+    kolomNama.innerHTML = siswa[i];
+
+    baris.appendChild(kolomNo);
+    baris.appendChild(kolomNama);
+
+
+    /* MEMBUAT TANGGAL 1-31 */
+
+    for (var tanggal = 1; tanggal <= 31; tanggal++) {
+
+        var kolom = document.createElement("td");
+
+        var pilihan = document.createElement("select");
+
+        var kosong = document.createElement("option");
+        kosong.value = "";
+        kosong.innerHTML = "-";
+
+        var hadir = document.createElement("option");
+        hadir.value = "H";
+        hadir.innerHTML = "H";
+
+        var sakit = document.createElement("option");
+        sakit.value = "S";
+        sakit.innerHTML = "S";
+
+        var izin = document.createElement("option");
+        izin.value = "I";
+        izin.innerHTML = "I";
+
+        var alpha = document.createElement("option");
+        alpha.value = "A";
+        alpha.innerHTML = "A";
+
+
+        pilihan.appendChild(kosong);
+        pilihan.appendChild(hadir);
+        pilihan.appendChild(sakit);
+        pilihan.appendChild(izin);
+        pilihan.appendChild(alpha);
+
+
+        pilihan.addEventListener("change", function() {
+
+            this.classList.remove("h");
+            this.classList.remove("s");
+            this.classList.remove("i");
+            this.classList.remove("a");
+
+            if (this.value == "H") {
+                this.classList.add("h");
+            }
+
+            if (this.value == "S") {
+                this.classList.add("s");
+            }
+
+            if (this.value == "I") {
+                this.classList.add("i");
+            }
+
+            if (this.value == "A") {
+                this.classList.add("a");
+            }
+
+            hitungAbsensi();
+
+        });
+
+
+        kolom.appendChild(pilihan);
+        baris.appendChild(kolom);
+    }
+
+    tabel.appendChild(baris);
+}
+
+
+/* =========================
+   MENGHITUNG ABSENSI
+========================= */
+
+function hitungAbsensi() {
+
+    var jumlahH = 0;
+    var jumlahS = 0;
+    var jumlahI = 0;
+    var jumlahA = 0;
+
+    var semua = document.querySelectorAll("select");
+
+    for (var i = 0; i < semua.length; i++) {
+
+        if (semua[i].value == "H") {
+            jumlahH++;
+        }
+
+        if (semua[i].value == "S") {
+            jumlahS++;
+        }
+
+        if (semua[i].value == "I") {
+            jumlahI++;
+        }
+
+        if (semua[i].value == "A") {
+            jumlahA++;
+        }
+    }
+
+    document.getElementById("jumlahH").innerHTML = jumlahH;
+    document.getElementById("jumlahS").innerHTML = jumlahS;
+    document.getElementById("jumlahI").innerHTML = jumlahI;
+    document.getElementById("jumlahA").innerHTML = jumlahA;
+}
+
+</script>
+
+</body>
+</html>
